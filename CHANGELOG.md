@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Fixed
+
+- `llms.txt` now says that a diff review also covers the function, module, service, system, and codebase cards its changed lines touch. The skill already said this.
+
 ## [0.2.0] - 2026-11-29
 
 The first release under [Semantic Versioning](docs/versioning.md). Every change in detail: [docs/changelog/0.2.0.md](docs/changelog/0.2.0.md).
