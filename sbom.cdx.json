@@ -416,8 +416,8 @@
     {
       "type": "library",
       "name": "ruff",
-      "version": "0.17.5",
-      "purl": "pkg:pypi/ruff@0.17.5",
+      "version": "0.17.6",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "licenses": [
         {
           "expression": "MIT"
