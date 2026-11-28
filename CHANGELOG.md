@@ -4,7 +4,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-28
+## [0.2.0] - 2026-11-29
 
 The first release under [Semantic Versioning](docs/versioning.md). Every change in detail: [docs/changelog/0.2.0.md](docs/changelog/0.2.0.md).
 
