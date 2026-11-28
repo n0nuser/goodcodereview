@@ -138,7 +138,7 @@ GLOSSARY_DESC = "Terms that the cards link to, with a note on why a reviewer car
 ABOUT_DESC = "Who makes Good Code Review, what stable and draft cards mean, and the licences."
 PRIVACY_DESC = "Good Code Review collects nothing: no cookies, no analytics, no accounts."
 LLMS_IMPERATIVE = r"(?i)\\b(you must|must|always|never|ignore|do not|don't|should)\\b"  # the head describes the site; directives to the reader belong in SKILL.md
-LLMS_HEAD_MAX = 1_500  # characters before the first H2 of llms.txt; the head is hand-written and shares nothing with SKILL.md
+LLMS_HEAD_MAX = 2_100  # characters before the first H2 of llms.txt; the head is hand-written and shares nothing with SKILL.md
 LLMS_HEAD = """# Good Code Review
 
 > Vetted code-review rules for people and agents. Each check ends in PASS, FAIL, or N/A with file:line evidence.
@@ -149,14 +149,17 @@ Each rule is a card, in eight levels from one diff up to an incident. A review p
 |---|---|
 """ + "\n".join(f"| {r.input} | {r.level} |" for r in ROUTES) + """
 
+A diff or PR review covers the `change` cards and the cards of each other level its changed lines touch: `function` for changed code, `module` for a package boundary, shared state, or crypto, `service` for an endpoint, remote call, auth, session, or upload, `system` for a cross-service change, and `codebase` for CI, build, or dependency changes.
+
 Depth: `quick` (block cards only), `default` (block and should-fix), `deep` (every severity), `audit` (a whole repo, service, or release; see audit.md).
 Concerns, listed on each card: """ + ", ".join(CONCERNS) + """. A review can cover only some, and concerns.md groups the cards by concern.
 
 The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`. Card ids come from the files below:
 
 ```
-Verdict: request changes - change - 1 block, 1 PASS
+Verdict: request changes - change, service - 2 block, 1 PASS
 FAIL [block] chg-expand-contract - src/a.py:42 - drops the old column in the same migration
+FAIL [block] svc-timeouts - src/b.py:12 - the new remote call sets no timeout
 PASS chg-one-concern - src/b.py:7 - the diff has one purpose
 ```
 

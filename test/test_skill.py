@@ -114,6 +114,7 @@ def test_llms_head_is_short_descriptive_and_not_copied_from_skill(site_text: dic
     head = site_text["llms.txt"].split("\n## ", 1)[0]
     assert len(head) <= LLMS_HEAD_MAX
     assert not re.search(LLMS_IMPERATIVE, head)
+    assert "each other level its changed lines touch" in head, "an adopter reads only llms.txt, so it states what a diff covers"
     skill_paragraphs = {p for p in SKILL_MD.read_text().split("\n\n") if len(p) > 80}
     assert not [p for p in head.split("\n\n") if p in skill_paragraphs]
 
