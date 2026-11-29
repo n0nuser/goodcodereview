@@ -7,7 +7,7 @@ from typing import Any
 
 FILTER_NOTE = "A card matches when it lists any value given for each filter."
 VERDICT_LINE = ("Report each check as `PASS`, `FAIL`, or `N/A` with `file:line` evidence. A `FAIL` carries the card's severity. "
-                "Any `block` `FAIL` means request changes.")
+                "Any `block` `FAIL` means request changes. In a pull request review, a problem the change did not introduce or worsen is tagged `pre-existing` and does not block.")
 
 
 def card_line(card: dict[str, Any]) -> str:

@@ -1,93 +1,93 @@
 {
-  "note": "sha256 and length of the /concerns.md body for each query, captured from src/worker.js at 9626d09 against the built site/cards.json, before the Worker read cards-index.json; hashes taken with the `updated:` date masked, recaptured 2026-11-25 after the leads passes and the part planner",
+  "note": "sha256 and length of the /concerns.md body for each query, captured from src/worker.js at 9626d09 against the built site/cards.json, before the Worker read cards-index.json; hashes taken with the `updated:` date masked, recaptured 2026-11-25 after the leads passes and the part planner; recaptured 2026-11-29 for the pre-existing rule",
   "queries": {
     "": {
-      "sha256": "85023642d95283cdd4b54fdb21fa7e6e4aa0bdfab7faa1057323eb0d0ea9dcd8",
-      "length": 101213
+      "sha256": "d480ce5aa18c450809e9e7a80d996ee21edd847d5dbb5c2059d35534902904f9",
+      "length": 101275
     },
     "concern=security": {
-      "sha256": "d5a34746f6f218762d14bc101f8ba241cb297737dd5fead7104e6841edb49d85",
-      "length": 18780
+      "sha256": "4aed2df7aeda26237abad820b99fdf47fec27ad939a0042af0ce25a9cbf4f67a",
+      "length": 18900
     },
     "concern=security,performance": {
-      "sha256": "de92626b3a461a4d827164eeb038dcba8758cfcd8cf25bcd9bb5a0f8962f9f8a",
-      "length": 25230
+      "sha256": "682230de13165e856092fb422d921c72d47201a5e858ba05afe074d1e252f049",
+      "length": 25350
     },
     "concern=security&concern=testing": {
-      "sha256": "efc64f65eda496249c3cabc6f4ebf796412be893094598ef487cff6721098c5b",
-      "length": 25994
+      "sha256": "a159c0d2c5b6793d239f9656eb6089a5216b44151c6b8c992572e3101cfb745f",
+      "length": 26114
     },
     "topic=forms": {
-      "sha256": "7bd0946b356f7cb9fb2f79be0579678402df55999c8af085873eebb6f589728c",
-      "length": 2257
+      "sha256": "7184439dc4e76d6b73e48c48b8e18beee7e7368e305fd70c40d9eaecdcf93481",
+      "length": 2377
     },
     "level=function": {
-      "sha256": "30421dfaefe29b18e7a2240bd080159efdfa509bba9becdeddc2cd10da3ecc5c",
-      "length": 21939
+      "sha256": "09b9c306e59000154b1df47c981a82aee67c4efe94b9f8a381ebb6aff24e112d",
+      "length": 22059
     },
     "level=function,service": {
-      "sha256": "7de52fcb579a80988a62c5afdc10bd1636113a31315d0eaf6ffc0ffabb22112c",
-      "length": 40971
+      "sha256": "fb4d3b0a76e3c38a771f3849f84f1835c471527b4b0b253eaa9ba10a542e4d81",
+      "length": 41091
     },
     "concern=security&level=service": {
-      "sha256": "f71fe16cad51c7061274b08e59bf205bd8aab19639a229a3dbec3948bba12120",
-      "length": 10094
+      "sha256": "df2a3462928c310d5459effdf7bf1cfc445a4685794934c03a82edb5012bbefd",
+      "length": 10214
     },
     "concern=accessibility&topic=forms": {
-      "sha256": "adc0b95a7f8c819976a58ec53fcf1d1eb843a189cd334105a32113044d76dbb8",
-      "length": 1827
+      "sha256": "2a3e7e6557aa72de963c72cdbb04ea63ba549697f41d856042b093f279e60976",
+      "length": 1947
     },
     "group=concern": {
-      "sha256": "62ebb9d8ee65ccdeb6b2061371f4af770d81c95a72a2842aa8da1befd1626e7f",
-      "length": 110672
+      "sha256": "4aec775b9a8aade6fbb821d535317ab54013f5c301a3bd60db7d5312e47acd4a",
+      "length": 110792
     },
     "group=level": {
-      "sha256": "20a066b45c392cb2c31ad95aa3b3c68548eb0a5f7f46b2285ccfeaeb82438ae5",
-      "length": 75997
+      "sha256": "444217b6405ee0019f4d1d17c08984b196208670b19a6f0fb8412423317cd0a3",
+      "length": 76117
     },
     "group=topic": {
-      "sha256": "59dfee36278b762fac46bb779f0a5c5df4bc0429390321e16be8972332ce8a00",
-      "length": 132602
+      "sha256": "f732b22520ac6d38f2284a48d9b6306a0febf79ce2d850f4806b49a33bf9c3e7",
+      "length": 132722
     },
     "concern=security&group=level": {
-      "sha256": "773c0e7a1b5baa60e5675219e0df143193626dd800e60a426831f34ec6eb9509",
-      "length": 18856
+      "sha256": "35a1b21fa3aeeca2879d4ddca81c10956d5d6be7184b75630a0555fa0ea0daa1",
+      "length": 18976
     },
     "concern=securty": {
-      "sha256": "fd8ad22806703286abeea8300cb781862a8584d4f8280fdf3beabb0af4e3c3fa",
-      "length": 492
+      "sha256": "4a81d3f889f9725e7ad15d32204c19732ba92ba9fe5cf20116c70e7ee7558283",
+      "length": 612
     },
     "level=nope": {
-      "sha256": "30e7d24bf0fafa579c4abb0539a256513a31e9da6c5d94f48d11fb302ad3909e",
-      "length": 487
+      "sha256": "99b56ce86bb45d3e4c30ac0dfc0cb1509d95ad20d182e11816b16b07b06d680f",
+      "length": 607
     },
     "concern=security,nope": {
-      "sha256": "2b2084ae302e4362b5380cac68b0f1b052f36c260c7032df775d3ea68773046d",
-      "length": 19068
+      "sha256": "fb9213f3056877c8ab792db51dae2843da4f8f3b17935c72a131555dcaeecd09",
+      "length": 19188
     },
     "topic=forms&group=topic": {
-      "sha256": "1c95d1f5d6dcae8a63ac78206682028105779b227acb28779a066dc89e58dc29",
-      "length": 2267
+      "sha256": "ebf1f98069b6c06fb7f271342d24647fc2f366a37143595d533de8b7f2e6948b",
+      "length": 2387
     },
     "concern=Security": {
-      "sha256": "d5a34746f6f218762d14bc101f8ba241cb297737dd5fead7104e6841edb49d85",
-      "length": 18780
+      "sha256": "4aed2df7aeda26237abad820b99fdf47fec27ad939a0042af0ce25a9cbf4f67a",
+      "length": 18900
     },
     "group=concern&level=change": {
-      "sha256": "e3cd05d43dea78e9709e84a556a3351bc77c552bacd82a5e7f0a7d88722df05e",
-      "length": 16536
+      "sha256": "bf7176cf895b614bb6e8250e2acc38a5212dd801eb85be5ff59d888d927f973f",
+      "length": 16656
     },
     "concern=performance&group=concern": {
-      "sha256": "19a2833a1ea0ff9ebd6e84675cc2817a4f919bccfa7a5d10f9b13f40be6f3fa1",
-      "length": 7490
+      "sha256": "319f38eed4dc8132a03d21caac9d32fc3175325e75ce597d5f688686144b3638",
+      "length": 7610
     },
     "level=incident": {
-      "sha256": "dd13bdbcb19f20c2ed67eea5de49cb4f0f30bc9d9e42d360df15351ff17b122f",
-      "length": 1265
+      "sha256": "a254d90e6f93f16881ff21c6850e05f7cf9310353c34ccefa8b1e239c22f42c1",
+      "length": 1385
     },
     "concern=process&level=codebase&group=topic": {
-      "sha256": "c1f90c4f10ed14d0eee37e0ae76a4de887c014cecf899be6267fc00e1353b8e6",
-      "length": 7458
+      "sha256": "8cb8a16d925a20e66313cd461abcbd94c9181d6009f773ba53385b424722f4a6",
+      "length": 7578
     }
   }
 }

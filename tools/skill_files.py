@@ -43,6 +43,7 @@ from prose import (
     NAME,
     NOTES_RULE,
     OVERLAP_RULE,
+    PREEXISTING_RULE,
     READ_RULE,
     REPORT_RULE,
     ROUTES,
@@ -143,7 +144,7 @@ def _head(empty: list[Level]) -> list[str]:
     head += [f"| {r.input} | {r.level}{f' ({EMPTY_MARK})' if r.level in empty else ''} |" for r in ROUTES]
     head += ["", DIFF_RULE, "", INCIDENT_RULE, ""] + ([EMPTY_RULE, ""] if empty else [])
     head += ["## Verdict format", ""] + plain_verdict().replace(". ", ".\n").split("\n")
-    head += ["", REPORT_RULE, "", OVERLAP_RULE, "", READ_RULE, "", DATA_RULE, "", "```", EXAMPLE, "```", "", DRAFT_RULE, NOTES_RULE, "", DESIGN_NOTE, ""] + AUDIT_SECTION
+    head += ["", PREEXISTING_RULE, "", REPORT_RULE, "", OVERLAP_RULE, "", READ_RULE, "", DATA_RULE, "", "```", EXAMPLE, "```", "", DRAFT_RULE, NOTES_RULE, "", DESIGN_NOTE, ""] + AUDIT_SECTION
     return head
 
 
