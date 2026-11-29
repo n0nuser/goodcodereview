@@ -1,9 +1,9 @@
 {
-  "note": "sha256 and length of the /concerns.md body for each query, captured from src/worker.js at 9626d09 against the built site/cards.json, before the Worker read cards-index.json; hashes taken with the `updated:` date masked, recaptured 2026-11-25 after the leads passes and the part planner; recaptured 2026-11-29 for the pre-existing rule",
+  "note": "sha256 and length of the /concerns.md body for each query, captured from src/worker.js at 9626d09 against the built site/cards.json, before the Worker read cards-index.json; hashes taken with the `updated:` date masked, recaptured 2026-11-25 after the leads passes and the part planner; recaptured 2026-11-29 for the pre-existing rule and the breaking-change rule",
   "queries": {
     "": {
-      "sha256": "d480ce5aa18c450809e9e7a80d996ee21edd847d5dbb5c2059d35534902904f9",
-      "length": 101275
+      "sha256": "87270ee3160adb530ca93979f00f290ff37a29b122d6769de49c187ccdf16c1b",
+      "length": 101356
     },
     "concern=security": {
       "sha256": "4aed2df7aeda26237abad820b99fdf47fec27ad939a0042af0ce25a9cbf4f67a",
@@ -38,16 +38,16 @@
       "length": 1947
     },
     "group=concern": {
-      "sha256": "4aec775b9a8aade6fbb821d535317ab54013f5c301a3bd60db7d5312e47acd4a",
-      "length": 110792
+      "sha256": "f228751a348d0420a55c89279b9bec9d06e7c290321ccd87382fa2b9bba55b54",
+      "length": 110873
     },
     "group=level": {
-      "sha256": "444217b6405ee0019f4d1d17c08984b196208670b19a6f0fb8412423317cd0a3",
-      "length": 76117
+      "sha256": "426a1d19fa33cdf15752fdc01a2bc4e73bbccf9693957d407e7e3cc41bb76b9e",
+      "length": 76198
     },
     "group=topic": {
-      "sha256": "f732b22520ac6d38f2284a48d9b6306a0febf79ce2d850f4806b49a33bf9c3e7",
-      "length": 132722
+      "sha256": "d25a698fff03d86b6c2dff14d1f8dfc0154b3cd0161db1f7f8b0f54dafc8f0fe",
+      "length": 132803
     },
     "concern=security&group=level": {
       "sha256": "35a1b21fa3aeeca2879d4ddca81c10956d5d6be7184b75630a0555fa0ea0daa1",
@@ -74,8 +74,8 @@
       "length": 18900
     },
     "group=concern&level=change": {
-      "sha256": "bf7176cf895b614bb6e8250e2acc38a5212dd801eb85be5ff59d888d927f973f",
-      "length": 16656
+      "sha256": "564123798e206ba50ebafd372880b90432a8b4a2503ce96cca2668788abf8e8d",
+      "length": 16737
     },
     "concern=performance&group=concern": {
       "sha256": "319f38eed4dc8132a03d21caac9d32fc3175325e75ce597d5f688686144b3638",
