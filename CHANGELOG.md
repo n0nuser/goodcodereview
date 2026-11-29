@@ -4,6 +4,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+
+- `llms.txt` now states the verdict rule, the default depth, and the `N/A` line, and says to download files or install the skill because some fetch tools summarise them. `llms-full.txt` carries the same text.
+- The adoption line covers reviewing someone else's change too, and says to download the files with `curl`.
+- The footer and the home page link `llms-full.txt`.
+
 ### Fixed
 
 - `llms.txt` now says that a diff review also covers the function, module, service, system, and codebase cards its changed lines touch. The skill already said this.

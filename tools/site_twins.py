@@ -28,15 +28,17 @@ from prose import (
     HERO,
     INDEX_MD,
     INPUT,
+    INSTALL_SKILL,
     INVOKE,
     LEVEL_DESC,
+    LLMS_HEAD,
     NAME,
     PACK_DESC,
     PRIVACY,
     PRIVACY_DESC,
 )
 from shell import page_url
-from site_pages import INSTALL_PLUGIN, INSTALL_SKILL, drafts_markdown, hub_spec, part_spec
+from site_pages import INSTALL_PLUGIN, drafts_markdown, hub_spec, part_spec
 from skill_files import SkillOutput, audit_twin, card_section, link_stable
 
 
@@ -94,7 +96,8 @@ def llms_full(texts: dict[str, str], b: BuildInput) -> str:
     """llms-full.txt: the full-text pages in one file. Each is its served .md without the frontmatter; the context parts and packs repeat or extend them, so they stay out."""
     guides = [f"guides/{g.slug}" for g in GUIDES]
     parts = [texts[f"{s}.md"].split("\n---\n\n", 1)[1].replace(LLMS_NOTE, "", 1) for s in (*FULL_SLUGS, *guides) if f"{s}.md" in texts]
-    return f"# Good Code Review: full text\n\n> {SITE_DESC}\n\nThe index is {BASE}/llms.txt. Each section below is one page, as served at its .md URL.\n\n" + "\n\n".join(parts)
+    rules = LLMS_HEAD.split("\n\n", 2)[2]  # how to run a review: the llms.txt intro without its title and summary
+    return f"# Good Code Review: full text\n\n> {SITE_DESC}\n\nThe index is {BASE}/llms.txt. Each section below is one page, as served at its .md URL.\n\n{rules}\n\n" + "\n\n".join(parts)
 
 
 def markdown_twins(b: BuildInput, skill: SkillOutput) -> dict[str, str]:
