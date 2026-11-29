@@ -156,11 +156,11 @@ severity: block
 concerns: compatibility  
 applies_when: The change alters anything a caller can observe, documented or not.  
 tool gate: Contract tests and API-diff tooling.  
-Backed by: Python Software Foundation (unjudged), Google (unjudged), Microsoft (unjudged), Kubernetes (unjudged), OpenJDK (unjudged), AWS (unjudged), Pact (unjudged), Spring (unjudged). Backing: unjudged. People cited: Hyrum Wright (unjudged), Michael Feathers (unjudged).
+Backed by: Python Software Foundation (unjudged), Google (unjudged), Microsoft (unjudged), Kubernetes (unjudged), OpenJDK (unjudged), AWS (unjudged), Pact (unjudged), Spring (unjudged), Conventional Commits (unjudged). Backing: unjudged. People cited: Hyrum Wright (unjudged), Michael Feathers (unjudged).
 
-**Rule.** Treat any change that callers can observe in a signature, return values, error types, defaults, or side effects as breaking until a consumer check says otherwise.
+**Rule.** Treat any change that callers can observe in a signature, return values, error types, defaults, or side effects as breaking until a consumer check says otherwise, and record each breaking one in the commit, change description, or release note.
 
-**Why.** With enough users, every observable behaviour is depended on, so "undocumented" does not mean "safe to change". Result ordering and timing can break callers too, but no published guide treats them as breaking, so weigh them case by case.
+**Why.** A consumer check looks at who calls the code and whether any caller relies on the old behaviour. With enough users, every observable behaviour is depended on, so "undocumented" does not mean "safe to change". Result ordering and timing can break callers too, but no published guide treats them as breaking, so weigh them case by case. A recorded break lets callers plan the upgrade.
 
 **FAIL**
 

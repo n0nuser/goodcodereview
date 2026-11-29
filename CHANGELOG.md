@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Changed
 
+- `chg-breaking-change-taxonomy` now asks to record each breaking change in the commit, change description, or release note, and says what a consumer check is.
+- A change makes a problem worse when it makes it happen more often or reach more inputs. The skill and `llms.txt` say so.
 - In a pull request review, only problems the change introduces or makes worse count toward the verdict. Older ones are tagged `pre-existing` and do not block. Any other review still counts every `FAIL`.
 - `llms.txt` now states the verdict rule, the default depth, and the `N/A` line, and says to download files or install the skill because some fetch tools summarise them. `llms-full.txt` carries the same text.
 - The adoption line covers reviewing someone else's change too, and says to download the files with `curl`.

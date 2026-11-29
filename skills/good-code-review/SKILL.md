@@ -34,7 +34,7 @@ A `FAIL` carries the card's severity.
 Any `block` `FAIL` means request changes; in a pull request, only one the change introduces or worsens.
 A `should-fix` or `discuss` `FAIL` goes in the review but does not block.
 
-In a pull request review, tag a problem the change did not introduce or worsen `pre-existing`, list it after the other `FAIL` lines, and count it apart on the verdict line. It does not block. In any other review, every `FAIL` counts.
+In a pull request review, tag a problem the change did not introduce or worsen `pre-existing`, list it after the other `FAIL` lines, and count it apart on the verdict line. It does not block. A change worsens a problem when it makes it happen more often or reach more inputs. In any other review, every `FAIL` counts.
 
 Open with one line: `Verdict: request changes` or `Verdict: approve`, the levels, concerns and depth checked, and the count of each verdict. Then list `FAIL` lines, `block` first, then `should-fix`, then `discuss`, then `PASS` lines. Name every other card of each level you checked on one line by id, such as `N/A (applies_when does not hold): chg-chestertons-fence, chg-matches-spec`. Each stable card of those levels then appears once, as `FAIL`, `PASS`, or `N/A`, so a missing id shows a card you skipped. Give an `N/A` its own line only when the reason is specific to the input. With no diff, skip the `change` cards.
 

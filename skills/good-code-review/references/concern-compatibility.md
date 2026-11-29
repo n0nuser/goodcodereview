@@ -4,7 +4,7 @@ Every stable card that lists the `compatibility` concern, by level. The place `<
 
 ## change
 
-- `chg-breaking-change-taxonomy` [block] {compatibility} change.md:L153+27: Treat any change that callers can observe in a signature, return values, error types, defaults, or side effects as breaking until a consumer check says otherwise.
+- `chg-breaking-change-taxonomy` [block] {compatibility} change.md:L153+27: Treat any change that callers can observe in a signature, return values, error types, defaults, or side effects as breaking until a consumer check says otherwise, and record each breaking one in the commit, change description, or release note.
 - `chg-delete-legacy-after-migration` [should-fix] {compatibility, maintainability} <data> change.md:L318+30: When no consumer sits outside the repo, move every caller to the new API and delete the old one, and the tests that pinned its internals, in the same change.
 - `chg-devex-breaking-config` [should-fix] {compatibility, process} change.md:L349+28: Flag a change that renames or removes an environment variable, moves a secret, or remaps a port as breaking for developers and operators, and update every place that documents or sets it.
 - `chg-doc-marks-version-added` [discuss] {compatibility} change.md:L378+26: When a diff adds or changes a documented feature, mark in the docs the version that added or changed it.

@@ -46,7 +46,8 @@ DIFF_RULE = ("A diff or PR also checks the stable cards of each level its change
              "shared state, or crypto, `service` for a changed endpoint, remote call, auth, session, or upload, `system` for a cross-service change, and `codebase` "
              "for CI, build, lockfile, or dependency changes. Judge the changed lines and what they call. A problem only in untouched code is a note, not a `FAIL`.")
 PREEXISTING_RULE = ("In a pull request review, tag a problem the change did not introduce or worsen `pre-existing`, list it after the other `FAIL` lines, "
-                    "and count it apart on the verdict line. It does not block. In any other review, every `FAIL` counts.")
+                    "and count it apart on the verdict line. It does not block. "
+                    "A change worsens a problem when it makes it happen more often or reach more inputs. In any other review, every `FAIL` counts.")
 REPORT_RULE = ("Open with one line: `Verdict: request changes` or `Verdict: approve`, the levels, concerns and depth checked, and the count of each verdict. "
                "Then list `FAIL` lines, `block` first, then `should-fix`, then `discuss`, then `PASS` lines. "
                "Name every other card of each level you checked on one line by id, such as `N/A (applies_when does not hold): chg-chestertons-fence, chg-matches-spec`. "
@@ -157,7 +158,7 @@ A diff or PR review covers the `change` cards and the cards of each other level 
 Depth: `quick` (block cards only), `default` (block and should-fix), `deep` (every severity), `audit` (a whole repo, service, or release; see audit.md). A review that names no depth uses `default`.
 Concerns, listed on each card: """ + ", ".join(CONCERNS) + """. A review can cover only some, and concerns.md groups the cards by concern.
 
-The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`, followed by the levels and the counts. Any `block` `FAIL` means `request changes`; `should-fix` and `discuss` `FAIL`s are listed without blocking. In a pull request review, a problem the change did not introduce or worsen is tagged `pre-existing`, counted apart, and does not block; any other review counts every `FAIL`. Each stable card in scope for the depth appears once, as `FAIL`, `PASS`, or `N/A`, and cards that share a reason fit on one `N/A` line. Card ids come from the files below:
+The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`, followed by the levels and the counts. Any `block` `FAIL` means `request changes`; `should-fix` and `discuss` `FAIL`s are listed without blocking. In a pull request review, a problem the change did not introduce or worsen is tagged `pre-existing`, counted apart, and does not block. Worse means more often or reaching more inputs. Any other review counts every `FAIL`. Each stable card in scope for the depth appears once, as `FAIL`, `PASS`, or `N/A`, and cards that share a reason fit on one `N/A` line. Card ids come from the files below:
 
 ```
 Verdict: request changes - change, service - 2 block, 1 PASS, 2 N/A
