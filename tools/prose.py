@@ -34,7 +34,7 @@ SEVERITY = ["## Severity", "", "- `block`: must be fixed before merge or release
             "- `discuss`: raise it and decide together.", ""]
 NAME = {lv: "Change review" if lv == Level.CHANGE else f"{lv.capitalize()} audit" for lv in LEVELS}
 VERDICT = ("Report each check as <code>PASS</code>, <code>FAIL</code>, or <code>N/A</code> with <code>file:line</code> evidence. A <code>FAIL</code> carries the card's severity. "
-           "Any <code>block</code> <code>FAIL</code> means request changes. A <code>should-fix</code> or <code>discuss</code> <code>FAIL</code> goes in the review but does not block.")
+           "Any <code>block</code> <code>FAIL</code> means request changes; in a pull request, only one the change introduces or worsens. A <code>should-fix</code> or <code>discuss</code> <code>FAIL</code> goes in the review but does not block.")
 EXAMPLE = """Verdict: request changes - change, service - 2 block, 1 should-fix FAIL, 1 PASS, 3 N/A
 FAIL [block] chg-expand-contract - src/a.py:42 - renames the column and drops the old one in one migration
 FAIL [block] svc-sqli-authn - src/db.py:88 - proven: builds the WHERE clause with an f-string from request.args
@@ -45,6 +45,8 @@ EXAMPLE_HTML = f'<pre class="wrap"><code>{html.escape(EXAMPLE)}</code></pre>'
 DIFF_RULE = ("A diff or PR also checks the stable cards of each level its changed lines touch: `function` for changed code, `module` for a changed package boundary, "
              "shared state, or crypto, `service` for a changed endpoint, remote call, auth, session, or upload, `system` for a cross-service change, and `codebase` "
              "for CI, build, lockfile, or dependency changes. Judge the changed lines and what they call. A problem only in untouched code is a note, not a `FAIL`.")
+PREEXISTING_RULE = ("In a pull request review, tag a problem the change did not introduce or worsen `pre-existing`, list it after the other `FAIL` lines, "
+                    "and count it apart on the verdict line. It does not block. In any other review, every `FAIL` counts.")
 REPORT_RULE = ("Open with one line: `Verdict: request changes` or `Verdict: approve`, the levels, concerns and depth checked, and the count of each verdict. "
                "Then list `FAIL` lines, `block` first, then `should-fix`, then `discuss`, then `PASS` lines. "
                "Name every other card of each level you checked on one line by id, such as `N/A (applies_when does not hold): chg-chestertons-fence, chg-matches-spec`. "
@@ -155,7 +157,7 @@ A diff or PR review covers the `change` cards and the cards of each other level 
 Depth: `quick` (block cards only), `default` (block and should-fix), `deep` (every severity), `audit` (a whole repo, service, or release; see audit.md). A review that names no depth uses `default`.
 Concerns, listed on each card: """ + ", ".join(CONCERNS) + """. A review can cover only some, and concerns.md groups the cards by concern.
 
-The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`, followed by the levels and the counts. Any `block` `FAIL` means `request changes`; `should-fix` and `discuss` `FAIL`s are listed without blocking. Each stable card in scope for the depth appears once, as `FAIL`, `PASS`, or `N/A`, and cards that share a reason fit on one `N/A` line. Card ids come from the files below:
+The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`, followed by the levels and the counts. Any `block` `FAIL` means `request changes`; `should-fix` and `discuss` `FAIL`s are listed without blocking. In a pull request review, a problem the change did not introduce or worsen is tagged `pre-existing`, counted apart, and does not block; any other review counts every `FAIL`. Each stable card in scope for the depth appears once, as `FAIL`, `PASS`, or `N/A`, and cards that share a reason fit on one `N/A` line. Card ids come from the files below:
 
 ```
 Verdict: request changes - change, service - 2 block, 1 PASS, 2 N/A

@@ -47,7 +47,7 @@ export function markdown(corpus, params) {
 	const out = ["# Concerns", "", picks.length ? `Stable cards that match ${picks.join("; ")}. A card matches when it lists any value given for each filter.` : "All stable cards.",
 		`${cards.length} of ${corpus.cards.length} cards.`];
 	if (unknown.length) out.push("", `Ignored, not a known value: ${unknown.join(", ")}. Known concerns: ${[...known.concern].join(", ")}. Known levels: ${[...known.level].join(", ")}.`);
-	out.push("", "Report each check as `PASS`, `FAIL`, or `N/A` with `file:line` evidence. A `FAIL` carries the card's severity. Any `block` `FAIL` means request changes.");
+	out.push("", "Report each check as `PASS`, `FAIL`, or `N/A` with `file:line` evidence. A `FAIL` carries the card's severity. Any `block` `FAIL` means request changes. In a pull request review, a problem the change did not introduce or worsen is tagged `pre-existing` and does not block.");
 	if (group) {
 		const keys = group === "concern" ? corpus.concerns : group === "level" ? levelIds(corpus) : [...known.topic].sort();
 		for (const k of keys.filter((k) => !picked[group].length || picked[group].includes(k))) {

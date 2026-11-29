@@ -82,7 +82,8 @@ GUIDES = (
                       ("sys-prompt-injection", "sys-agent-tool-least-privilege", "sys-pii-minimise-retention")),
           ),
           after="# Report the result\n\n"
-          "Give each check PASS, FAIL, or N/A with a file and line. One FAIL on a block check means request changes. A FAIL on a should-fix check goes in the review and does not block.\n\n"
+          "Give each check PASS, FAIL, or N/A with a file and line. One FAIL on a block check means request changes. A FAIL on a should-fix check goes in the review and does not block. "
+          "In a pull request, a problem the change did not introduce or worsen does not block either.\n\n"
           "This list does not replace a threat model or a penetration test. For how to read code during a security review, see the "
           "[OWASP Secure Code Review Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html)."),
     Guide("code-review-with-ai-agents", "Code review with Claude Code, Codex, Cursor, and other agents",
