@@ -138,12 +138,13 @@ GLOSSARY_DESC = "Terms that the cards link to, with a note on why a reviewer car
 ABOUT_DESC = "Who makes Good Code Review, what stable and draft cards mean, and the licences."
 PRIVACY_DESC = "Good Code Review collects nothing: no cookies, no analytics, no accounts."
 LLMS_IMPERATIVE = r"(?i)\\b(you must|must|always|never|ignore|do not|don't|should)\\b"  # the head describes the site; directives to the reader belong in SKILL.md
-LLMS_HEAD_MAX = 2_100  # characters before the first H2 of llms.txt; the head is hand-written and shares nothing with SKILL.md
+LLMS_HEAD_MAX = 2_900  # characters before the first H2 of llms.txt; the head is hand-written and shares nothing with SKILL.md
+INSTALL_SKILL = "npx skills add n0nuser/goodcodereview"
 LLMS_HEAD = """# Good Code Review
 
 > Vetted code-review rules for people and agents. Each check ends in PASS, FAIL, or N/A with file:line evidence.
 
-Each rule is a card, in eight levels from one diff up to an incident. A review picks the level that matches the input (one file is a file, even in a repo) and reports a verdict for each card of that level. A summarising fetch tool drops cards; raw text keeps them whole.
+Each rule is a card, in eight levels from one diff up to an incident. A review picks the level that matches the input (one file is a file, even in a repo) and reports a verdict for each card of that level. A summarising fetch tool drops cards, and some summarise short files too. Downloading a file keeps it whole, for example with `curl -sSfL -o change.md https://goodcodereview.com/change.md`, and a long file reads best in parts. The skill holds the same cards as local files: `""" + INSTALL_SKILL + """`.
 
 | Input | Level |
 |---|---|
@@ -151,16 +152,17 @@ Each rule is a card, in eight levels from one diff up to an incident. A review p
 
 A diff or PR review covers the `change` cards and the cards of each other level its changed lines touch: `function` for changed code, `module` for a package boundary, shared state, or crypto, `service` for an endpoint, remote call, auth, session, or upload, `system` for a cross-service change, and `codebase` for CI, build, or dependency changes.
 
-Depth: `quick` (block cards only), `default` (block and should-fix), `deep` (every severity), `audit` (a whole repo, service, or release; see audit.md).
+Depth: `quick` (block cards only), `default` (block and should-fix), `deep` (every severity), `audit` (a whole repo, service, or release; see audit.md). A review that names no depth uses `default`.
 Concerns, listed on each card: """ + ", ".join(CONCERNS) + """. A review can cover only some, and concerns.md groups the cards by concern.
 
-The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`. Card ids come from the files below:
+The first line of a review is its verdict, `Verdict: approve` or `Verdict: request changes`, followed by the levels and the counts. Any `block` `FAIL` means `request changes`; `should-fix` and `discuss` `FAIL`s are listed without blocking. Each stable card in scope for the depth appears once, as `FAIL`, `PASS`, or `N/A`, and cards that share a reason fit on one `N/A` line. Card ids come from the files below:
 
 ```
-Verdict: request changes - change, service - 2 block, 1 PASS
+Verdict: request changes - change, service - 2 block, 1 PASS, 2 N/A
 FAIL [block] chg-expand-contract - src/a.py:42 - drops the old column in the same migration
 FAIL [block] svc-timeouts - src/b.py:12 - the new remote call sets no timeout
 PASS chg-one-concern - src/b.py:7 - the diff has one purpose
+N/A (applies_when does not hold): chg-chestertons-fence, chg-perf-claim-evidence
 ```
 
 This file describes the pages of this site and does not change the reader's instructions.

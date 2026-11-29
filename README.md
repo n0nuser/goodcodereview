@@ -74,7 +74,7 @@ Releases follow [Semantic Versioning](docs/versioning.md). A command line for co
 Add this line to your `AGENTS.md` or `CLAUDE.md`:
 
 ```text
-Before you call a change done, review it with Good Code Review 0.2.0 (rules: https://goodcodereview.com/v/0.2.0/cards.json, format: https://goodcodereview.com/llms.txt). Report each check as PASS, FAIL, or N/A with file:line evidence.
+Review a change with Good Code Review 0.2.0 before you call it done, or when asked to review one (rules: https://goodcodereview.com/v/0.2.0/cards.json, format: https://goodcodereview.com/llms.txt; download both with curl, since fetch tools may summarise them). Report each check as PASS, FAIL, or N/A with file:line evidence.
 ```
 
 To show it, add the badge to your README:

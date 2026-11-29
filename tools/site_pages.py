@@ -34,6 +34,7 @@ from prose import (
     INCIDENT_EXAMPLE,
     INCIDENT_RULE,
     INPUT,
+    INSTALL_SKILL,
     INVOKE,
     LACKS_LABEL,
     LEVEL_DESC,
@@ -46,7 +47,6 @@ from prose import (
 from seo import MAX_DESC, MIN_DESC, PARTS, home_ld
 from shell import page
 
-INSTALL_SKILL = "npx skills add n0nuser/goodcodereview"
 INSTALL_PLUGIN = "/plugin marketplace add n0nuser/goodcodereview\n/plugin install goodcodereview@goodcodereview"
 CONCERNS_INTRO = ("<p>Every card's rule on one page, and each row links to the full card. Pick one or more concerns to scope a review, such as performance only. "
                   "A card matches when it lists any picked concern, topic, or level. The picks go in the address, for example "
@@ -211,6 +211,8 @@ def home_page(b: BuildInput) -> str:
              "<p>Paste this to your agent:</p>"
              + copy_pre("Read https://goodcodereview.com/llms.txt and use it to review my code.", "Copy prompt") +
              f'<p class="note">{inline(AGENTIC_NOTE, {})}</p>'
+             '<p>Agents start at <a href="llms.txt">llms.txt</a>, the short index. '
+             '<a href="llms-full.txt">llms-full.txt</a> holds every level, the audit procedure, the glossary, and the guides in one large file.</p>'
              '<p>Free and open source: code under MIT, content under CC BY 4.0.</p>'
              "<details><summary>Install it as a skill or a Claude Code plugin</summary>"
              "<p>To install it as a skill (Claude Code, Codex, Cursor, and other tools that read <code>skills/&lt;name&gt;/SKILL.md</code>), run:</p>"
