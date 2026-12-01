@@ -171,7 +171,38 @@ GUIDES = (
           ("chg-expand-contract", "svc-webhook-replay-window", "svc-list-endpoint-paginates", "svc-sqli-authn"),
           "The tasks and graders are in the [evals folder](https://github.com/n0nuser/goodcodereview/tree/main/evals). If you find a case where the rules add nothing, "
           "[open an issue](https://github.com/n0nuser/goodcodereview/issues/new). We want those cases."),
-    Guide("what-to-check-in-a-database-migration", "What to check in a database migration",
+    Guide("example-review-of-a-celery-pull-request", "Example review of a Celery pull request",
+          "A full checklist review of one Celery pull request, with the findings we checked, the one we think is wrong, and what the run does not show.",
+          "This page shows one review from start to finish, so you can judge what the checklist produces. "
+          "We gave Sonnet the 0.2.0 skill and a Celery pull request, [celery/celery#10960](https://github.com/celery/celery/pull/10960). "
+          "The pull request limits how long a worker retries a failing result backend. The agent read the diff and the repository. "
+          "Its sandbox denied package installs, so it ran no test suite. It ran the changed functions against stubs instead.\n\n"
+          "# What the review said\n\n"
+          "The reply opened with this line:\n\n"
+          "```text\nVerdict: request changes. Levels: change, function, module, service, plus the Python pack, at default depth. "
+          "2 block FAIL, 11 should-fix FAIL, 1 pre-existing block FAIL, 13 PASS, rest N/A.\n```\n\n"
+          "The pre-existing FAIL is a problem the pull request did not introduce or worsen. The checklist counts it apart, so it does not block the pull request.\n\n"
+          "# What we checked\n\n"
+          "We read the code behind three findings. Two hold, and one probably does not.\n\n"
+          "- The fix does not cover the whole hang. The description says the pull request prevents the infinite hang. "
+          "It caps one read at three retries. When the task is not requeued, `on_failure` goes on to `mark_as_failure`, and `store_result` retries with no cap (`celery/backends/base.py:873`). "
+          "In the agent's stub run, the retries passed 1,000 sleeps in that case. We did not repeat that run. The card is `chg-verify-before-claim`.\n"
+          "- Two tests check nothing. Two existing tests assert that `backend.get_state` is not called (`t/unit/worker/test_request.py:1307` and `:1325`). "
+          "`celery/worker/request.py` no longer calls it, so the assertions cannot fail. The helper `_setup_blocking_backend` is defined and never used. "
+          "The cards are `chg-no-silenced-diagnostics` and `chg-author-hygiene`.\n"
+          "- The breaking-change block is probably wrong. The review failed `chg-breaking-change-taxonomy` "
+          "because the read now gives up after three retries, whatever `result_backend_max_retries` says. "
+          "Callers can notice that change, and the card asks the author to record it. The description does: its \"Trade-off\" section names the three-retry limit and what a longer outage does. "
+          "We think this FAIL should have been a PASS.\n\n"
+          "We did not check the other 11 should-fix findings one by one. Several are style points, such as an import placement and an unnamed `3`.\n\n"
+          "# What this page does not show\n\n"
+          "- This is one run. A second run can differ. On another pull request, run three times, the verdict on one block card changed between runs.\n"
+          "- There is no comparison. We did not review this pull request without the skill, so the page does not show what the checklist added.\n"
+          "- Nothing ran the test suite. The verdicts rest on reading the code.\n\n"
+          "These are the stable checks behind the findings above.",
+          ("chg-verify-before-claim", "chg-breaking-change-taxonomy", "chg-no-silenced-diagnostics", "chg-author-hygiene"),
+          "See the [change level](html:change) for every check on a diff."),
+    Guide("what-to-check-in-a-database-migration","What to check in a database migration",
           "What to check in a database migration: expand and contract, breaking changes, staged rollout, and a tested rollback.",
           "A database migration review asks whether old and new code can both run against the schema while the change rolls out, and whether you can undo it. "
           "These stable checks cover the schema change, the rollout, and the way back.",
