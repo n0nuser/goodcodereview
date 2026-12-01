@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- A guide with one full review of a Celery pull request: the verdict, the findings we checked by reading the code, the one we think is wrong, and what the run does not show.
+
 ### Changed
 
 - `chg-breaking-change-taxonomy` now asks to record each breaking change in the commit, change description, or release note, and says what a consumer check is.
